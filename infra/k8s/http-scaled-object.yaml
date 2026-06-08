@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: thirsty-babbage-ccc90a765b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-a8ad97-coll-478a4a15b530476f873e0ad047d74c83/ # e.g. /infallible-naveen-... thirsty-babbage-ccc90a765b/
+  scaleTargetRef:
+    name: thirsty-babbage-ccc90a765b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: thirsty-babbage-ccc90a765b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
